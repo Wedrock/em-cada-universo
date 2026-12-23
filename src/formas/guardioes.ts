@@ -1,7 +1,7 @@
 import { Color, Vector3 } from 'three'
 import { VOLTA } from './matematica'
 import { criarReflexo } from './espelho'
-import { criarFotosAoRedor } from './memorias'
+import { criarVagaLumes } from './memorias'
 import { Molde, misturar } from './molde'
 
 const TAMANHO = 0.04
@@ -241,7 +241,7 @@ export const moldesDosGuardioes = [
   { criarCorpo: criarBaleia, criarEfeito: criarBussola },
   { criarCorpo: criarGarca, criarEfeito: criarCoracoes },
   { criarCorpo: criarCoelho, criarEfeito: criarLuasDoSonho },
-  { criarCorpo: criarCapivara, criarEfeito: criarFotosAoRedor },
+  { criarCorpo: criarCapivara, criarEfeito: criarVagaLumes },
   { criarCorpo: criarBorboleta, criarEfeito: criarReflexo },
   { criarCorpo: criarCoruja, criarEfeito: criarConstelacao },
 ]

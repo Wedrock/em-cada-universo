@@ -4,7 +4,8 @@ import { criarCorpoDaLuz } from '../formas/luzes'
 import { criarPecas } from './criarPecas'
 import { paletas } from './paletas'
 
-const ESPELHO = 5
+// Nas memórias e no espelho as luzes sobem para não cobrir a cena.
+const UNIVERSOS_ALTOS = [4, 5]
 
 // Duas luzes começam longe, se encontram no meio de cada universo e dançam juntas.
 export function criarCasal() {
@@ -26,7 +27,7 @@ export function criarCasal() {
 
       par.forEach((corpo, indice) => {
         const lado = angulo + indice * Math.PI
-        const altura = noFinal ? 0.7 : naAbertura ? 0 : universo === ESPELHO ? 2.6 : 1.75
+        const altura = noFinal ? 0.7 : naAbertura ? 0 : UNIVERSOS_ALTOS.includes(universo) ? 2.2 : 1.75
         corpo.visible = presenca > 0
         corpo.position.set(
           Math.cos(lado) * raio,

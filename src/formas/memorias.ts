@@ -1,5 +1,5 @@
 import { Color, Vector3 } from 'three'
-import { VOLTA, criarSorteio } from './matematica'
+import { criarSorteio } from './matematica'
 import { Molde, misturar } from './molde'
 
 const GRAMA = new Color('#3f9a7a')
@@ -12,8 +12,8 @@ const FRENTE = new Vector3(0, 0, 1)
 
 const DESENHOS = [
   ['.x.x.', 'xxxxx', 'xxxxx', '.xxx.', '..x..'],
-  ['x...x', '.xxx.', '.xxx.', '.xxx.', 'x...x'],
-  ['.x.x.', '.x.x.', 'xxxxx', 'xx.xx', 'xx.xx'],
+  ['..x..', '.xxx.', 'xxxxx', '.xxx.', '..x..'],
+  ['.....', '.x.x.', '.....', 'x...x', '.xxx.'],
 ]
 const CORES_DAS_FOTOS = [
   ['#ffb3c1', '#e8435f'],
@@ -21,8 +21,8 @@ const CORES_DAS_FOTOS = [
   ['#ffd2a0', '#7a4bb0'],
 ]
 
-// Uma foto tem moldura branca e um desenho: coração, sol ou nós dois.
-export function criarFoto(molde: Molde, centro: Vector3, modelo: number, fase: number) {
+// Uma foto tem moldura branca e um desenho: coração, estrela ou sorriso.
+function criarFoto(molde: Molde, centro: Vector3, modelo: number, fase: number) {
   const passo = molde.tamanho
   const desenho = DESENHOS[modelo % 3]
   const [fundo, figura] = CORES_DAS_FOTOS[modelo % 3].map((cor) => new Color(cor))
@@ -42,7 +42,7 @@ function alturaDoMorro(x: number, z: number) {
   return -2.75 + Math.sin(x * 0.45 + 1) * 0.3 + Math.cos(z * 0.5) * 0.25
 }
 
-// O universo das memórias: um campo com varais cheios de fotos.
+// O universo das memórias: um campo com um varal cheio de fotos.
 export function criarMemorias(tamanhoDaPeca: number) {
   const molde = new Molde(tamanhoDaPeca)
   const sortear = criarSorteio(505)
@@ -57,8 +57,7 @@ export function criarMemorias(tamanhoDaPeca: number) {
   }
 
   const varais = [
-    { y: 1.1, z: -3.6, fotos: 6 },
-    { y: 3.1, z: -6.5, fotos: 8 },
+    { y: 1.75, z: -4.2, fotos: 7 },
   ]
   varais.forEach(({ y, z, fotos }, varal) => {
     const metade = fotos * 0.85
@@ -82,13 +81,16 @@ export function criarMemorias(tamanhoDaPeca: number) {
   return molde
 }
 
-// Fotos pequenas dão a volta no buquê.
-export function criarFotosAoRedor() {
-  const molde = new Molde(0.042)
-  for (let i = 0; i < 9; i++) {
-    const angulo = (i / 9) * VOLTA
-    const altura = Math.sin(angulo * 2) * 0.55 - 0.2
-    criarFoto(molde, new Vector3(Math.cos(angulo) * 1.55, altura, Math.sin(angulo) * 1.55), i, i)
+// Vaga-lumes sobem em volta do buquê, como lembranças acendendo.
+export function criarVagaLumes() {
+  const molde = new Molde(0.045)
+  const cores = ['#fff3c4', '#ffd062', '#ffb3c1'].map((cor) => new Color(cor))
+  for (let i = 0; i < 170; i++) {
+    const angulo = i * 2.4
+    const altura = (i * 0.377) % 1
+    const raio = 1.1 + altura * 0.7 + ((i * 0.618) % 1) * 0.3
+    const ponto = new Vector3(Math.cos(angulo) * raio, altura * 3.4 - 1.9, Math.sin(angulo) * raio)
+    molde.adicionar(ponto, FRENTE, cores[i % 3], { brilho: 0.7, balanco: 0.18, fase: i })
   }
   return molde
 }
