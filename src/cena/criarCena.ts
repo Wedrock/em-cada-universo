@@ -3,16 +3,11 @@ import {
   Group,
   PerspectiveCamera,
   Scene,
-  Vector2,
   Vector3,
   WebGLRenderer,
   type Mesh,
   type ShaderMaterial,
 } from 'three'
-import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js'
-import { OutputPass } from 'three/addons/postprocessing/OutputPass.js'
-import { RenderPass } from 'three/addons/postprocessing/RenderPass.js'
-import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { criarAmbar } from '../formas/ambar'
 import { criarBrasa } from '../formas/brasa'
 import { criarCaules, criarLaco, criarPapel } from '../formas/buque'
@@ -24,6 +19,7 @@ import { limitar, suavizar } from '../formas/matematica'
 import { criarCasal } from './criarCasal'
 import { criarFenda } from './criarFenda'
 import { criarFundo } from './criarFundo'
+import { criarGuardioes } from './criarGuardioes'
 import { criarPecas, type Pecas } from './criarPecas'
 import { paletas } from './paletas'
 
@@ -40,13 +36,14 @@ function misturarPaletas(progresso: number, campo: 'ceu' | 'horizonte' | 'luz', 
 
 export function criarCena(canvas: HTMLCanvasElement, lerProgresso: () => number) {
   const movimentoReduzido = matchMedia('(prefers-reduced-motion: reduce)').matches
-  const renderizador = new WebGLRenderer({ canvas, powerPreference: 'high-performance' })
+  const renderizador = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' })
   const cena = new Scene()
   const camera = new PerspectiveCamera(38, 1, 0.1, 60)
 
   const fundo = criarFundo()
   const fenda = criarFenda()
   const casal = criarCasal()
+  const guardioes = criarGuardioes()
   const poeira = criarPecas(criarPoeira())
   fenda.position.z = -1.6
 
@@ -59,16 +56,11 @@ export function criarCena(canvas: HTMLCanvasElement, lerProgresso: () => number)
   const mundos = [criarBrasa, criarMare, criarAmbar, criarCasa].map((criarMundo) =>
     criarPecas(criarMundo(TAMANHO_DO_MUNDO), { espalhar: 14, nevoa: 0.1 }),
   )
-  const todasAsPecas: Pecas[] = [...partesDoBuque, ...mundos, poeira]
+  const todasAsPecas: Pecas[] = [...partesDoBuque, ...mundos, ...guardioes.pecas, poeira]
 
   const buque = new Group()
   buque.add(...partesDoBuque)
-  cena.add(fundo, fenda, casal.grupo, poeira, buque, ...mundos)
-
-  const compositor = new EffectComposer(renderizador)
-  compositor.addPass(new RenderPass(cena, camera))
-  compositor.addPass(new UnrealBloomPass(new Vector2(256, 256), 0.26, 0.5, 0.86))
-  compositor.addPass(new OutputPass())
+  cena.add(fundo, fenda, casal.grupo, guardioes.grupo, poeira, buque, ...mundos)
 
   const ceu = new Color()
   const horizonte = new Color()
@@ -91,8 +83,6 @@ export function criarCena(canvas: HTMLCanvasElement, lerProgresso: () => number)
 
     renderizador.setPixelRatio(Math.min(devicePixelRatio, 1.75))
     renderizador.setSize(largura, altura, false)
-    compositor.setPixelRatio(renderizador.getPixelRatio())
-    compositor.setSize(largura, altura)
 
     // No celular o buquê sobe; na tela larga ele abre espaço para o texto.
     const deslocamentoX = emPe ? 0 : -largura * 0.17
@@ -144,6 +134,7 @@ export function criarCena(canvas: HTMLCanvasElement, lerProgresso: () => number)
       montar(mundo, 1 - suavizar(0.22, 0.6, distancia))
     })
     casal.atualizar(progresso, tempo)
+    guardioes.atualizar(progresso, tempo, camera.aspect < 0.9)
 
     const final = suavizar(4.4, 5, progresso)
     const abertura = 1 - suavizar(0.2, 0.75, progresso)
@@ -163,7 +154,7 @@ export function criarCena(canvas: HTMLCanvasElement, lerProgresso: () => number)
 
     camera.position.set(Math.sin(tempo * 0.2) * 0.25, 0.25, distanciaDaCamera)
     camera.lookAt(0, 0, 0)
-    compositor.render()
+    renderizador.render(cena, camera)
   }
 
   function handleInicioDoArraste(evento: PointerEvent) {
@@ -202,7 +193,6 @@ export function criarCena(canvas: HTMLCanvasElement, lerProgresso: () => number)
       malha.geometry?.dispose()
       malha.material?.dispose()
     })
-    compositor.dispose()
     renderizador.dispose()
   }
 }

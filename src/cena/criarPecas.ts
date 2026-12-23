@@ -86,7 +86,8 @@ const fragmentShader = /* glsl */ `
     vec3 cor = vCor * uTinta;
     vec3 final = cor * claridade * mix(vec3(1.0), uLuz, 0.45) + cor * vBrilho;
     float nevoa = 1.0 - exp(-pow(max(vDistancia - 7.0, 0.0) * uForcaDaNevoa, 1.4));
-    gl_FragColor = vec4(mix(final, uNevoa, nevoa), 1.0);
+    gl_FragColor = vec4(clamp(mix(final, uNevoa, nevoa), 0.0, 1.0), 1.0);
+    #include <colorspace_fragment>
   }
 `
 

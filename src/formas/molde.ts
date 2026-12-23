@@ -45,6 +45,8 @@ export class Molde {
         const ladoU = superficie(u + 0.01, v).sub(ponto)
         const ladoV = superficie(u, v + 0.01).sub(ponto)
         const normal = ladoU.cross(ladoV).normalize()
+        // Nos polos a superfície não tem direção, e uma normal zerada quebra a luz.
+        if (normal.lengthSq() < 0.5) normal.set(0, 0, 1)
         const { cor, ...opcoes } = pintura(u, v)
         this.adicionar(ponto, normal, cor, opcoes)
       }

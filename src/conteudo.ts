@@ -12,6 +12,8 @@ export const assinatura = ''
 
 export interface Universo {
   nome: string
+  quemFala?: string
+  corDaFala?: string
   frase: string
   arquivo: string
   codigo: string
@@ -26,24 +28,32 @@ export const universos: Universo[] = [
   },
   {
     nome: 'Brasa',
+    quemFala: 'Cinza, a raposa de fogo',
+    corDaFala: '#ffb45e',
     frase: 'Onde o chão queimava, eu fiquei mais um pouco porque você estava lá.',
     arquivo: 'brasa.ts',
     codigo: codigoDaBrasa,
   },
   {
     nome: 'Maré',
+    quemFala: 'Bruma, a baleia que canta luz',
+    corDaFala: '#8ff5e4',
     frase: 'Onde não havia chão nenhum, eu aprendi a nadar até você.',
     arquivo: 'mare.ts',
     codigo: codigoDaMare,
   },
   {
     nome: 'Âmbar',
+    quemFala: 'Aurora, a garça do vento',
+    corDaFala: '#ffe08a',
     frase: 'Onde a tarde nunca acabava, eu ainda pedi mais cinco minutos.',
     arquivo: 'ambar.ts',
     codigo: codigoDoAmbar,
   },
   {
     nome: 'Casa',
+    quemFala: 'Vigília, a coruja da estrela',
+    corDaFala: '#cbbcff',
     frase: 'E onde não tinha quase nada, você deixou a luz acesa.',
     arquivo: 'casa.ts',
     codigo: codigoDaCasa,

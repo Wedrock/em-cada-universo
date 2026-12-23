@@ -43,18 +43,20 @@ const fragmentShader = /* glsl */ `
     vec2 origem = vec2(-0.5 * uProporcao - 0.1, 1.25);
     float angulo = atan(p.y - origem.y, p.x - origem.x);
     float feixe = smoothstep(0.52, 0.9, ruido(vec2(angulo * 9.0 + uTempo * 0.05, 1.0)));
-    cor += uLuz * feixe * 0.09 * smoothstep(1.7, 0.2, distance(p, origem));
+    cor += uLuz * feixe * 0.09 * (1.0 - smoothstep(0.2, 1.7, distance(p, origem)));
 
     vec2 centro = vec2((uCentro - 0.5) * uProporcao, 0.55);
     cor += uLuz * 0.1 * exp(-dot(p - centro, p - centro) * 7.0);
 
     vec2 grade = p * 60.0;
     float estrela = sortear(floor(grade));
-    float ponto = smoothstep(0.35, 0.0, length(fract(grade) - 0.5));
+    float ponto = 1.0 - smoothstep(0.0, 0.35, length(fract(grade) - 0.5));
     float pisca = 0.6 + 0.4 * sin(uTempo * 1.5 + estrela * 400.0);
     cor += step(0.982, estrela) * ponto * pisca * 0.7 * smoothstep(0.35, 0.8, vUv.y);
 
-    gl_FragColor = vec4(max(cor, vec3(0.0)) + (sortear(gl_FragCoord.xy) - 0.5) * 0.006, 1.0);
+    gl_FragColor = vec4(clamp(cor, 0.0, 1.0), 1.0);
+    #include <colorspace_fragment>
+    gl_FragColor.rgb += (sortear(gl_FragCoord.xy) - 0.5) * 0.012;
   }
 `
 
