@@ -10,6 +10,8 @@ const CONTORNOS: Contorno[] = [
   (x, y, z) => Math.abs(x) + Math.abs(y) * 0.6 + Math.abs(z) < 0.6,
   (x, y, z) => Math.hypot(x * (1.1 + y), y * 0.8, z * (1.1 + y)) < 0.55,
   (x, y, z) => Math.abs(y - Math.abs(x) * 0.6) < 0.16 && Math.abs(x) < 1 && Math.abs(z) < 0.35 - Math.abs(x) * 0.25,
+  (x, y, z) => Math.max(Math.abs(x), Math.abs(y) * 0.8) < 0.5 && Math.abs(z) < 0.2,
+  (x, y, z) => Math.abs(Math.hypot(x, y) - 0.45) < 0.17 && Math.abs(z) < 0.2,
   (x, y, z) => (x * x + y * y * 1.1 - 0.4) ** 3 - x * x * y ** 3 < 0 && Math.abs(z) < 0.25,
   (x, y, z) => Math.hypot(x, y) < 0.36 + 0.24 * Math.cos(Math.atan2(x, y) * 5) && Math.abs(z) < 0.2,
 ]

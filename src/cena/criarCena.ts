@@ -11,11 +11,13 @@ import {
 import { criarAmbar } from '../formas/ambar'
 import { criarCaules, criarLaco, criarPapel } from '../formas/buque'
 import { criarCasa } from '../formas/casa'
+import { criarEspelhos } from '../formas/espelho'
 import { criarFlores } from '../formas/flor'
 import { criarPoeira } from '../formas/luzes'
 import { criarLua } from '../formas/lua'
 import { criarMare } from '../formas/mare'
 import { limitar, suavizar } from '../formas/matematica'
+import { criarMemorias } from '../formas/memorias'
 import { criarCasal } from './criarCasal'
 import { criarFenda } from './criarFenda'
 import { criarFundo } from './criarFundo'
@@ -25,6 +27,9 @@ import { paletas } from './paletas'
 
 const TAMANHO_DO_BUQUE = 0.042
 const TAMANHO_DO_MUNDO = 0.13
+const ULTIMA_PARTE = paletas.length - 1
+// Papel, caules, flores e laço: em qual universo cada um se monta.
+const MONTAGEM_DO_BUQUE = [1, 2, 3, 6]
 
 function misturarPaletas(progresso: number, campo: 'ceu' | 'horizonte' | 'luz', alvo: Color) {
   const posicao = limitar(progresso, 0, paletas.length - 1)
@@ -53,7 +58,7 @@ export function criarCena(canvas: HTMLCanvasElement, lerProgresso: () => number)
     criarPecas(criarFlores(TAMANHO_DO_BUQUE)),
     criarPecas(criarLaco(TAMANHO_DO_BUQUE), { direcao: new Vector3(0.5, 0.2, 1) }),
   ]
-  const mundos = [criarMare, criarAmbar, criarLua, criarCasa].map((criarMundo) =>
+  const mundos = [criarMare, criarAmbar, criarLua, criarMemorias, criarEspelhos, criarCasa].map((criarMundo) =>
     criarPecas(criarMundo(TAMANHO_DO_MUNDO), { espalhar: 14, nevoa: 0.1 }),
   )
   const todasAsPecas: Pecas[] = [...partesDoBuque, ...mundos, ...guardioes.pecas, poeira]
@@ -127,7 +132,7 @@ export function criarCena(canvas: HTMLCanvasElement, lerProgresso: () => number)
 
     atualizarCores()
     partesDoBuque.forEach((parte, indice) => {
-      montar(parte, limitar((progresso - indice - 0.5) / 0.55))
+      montar(parte, limitar((progresso - MONTAGEM_DO_BUQUE[indice] + 0.5) / 0.55))
     })
     mundos.forEach((mundo, indice) => {
       const distancia = Math.abs(progresso - indice - 1)
@@ -136,7 +141,7 @@ export function criarCena(canvas: HTMLCanvasElement, lerProgresso: () => number)
     casal.atualizar(progresso, tempo)
     guardioes.atualizar(progresso, tempo, camera.aspect < 0.9)
 
-    const final = suavizar(4.4, 5, progresso)
+    const final = suavizar(ULTIMA_PARTE - 0.6, ULTIMA_PARTE, progresso)
     const abertura = 1 - suavizar(0.2, 0.75, progresso)
     const entrada = movimentoReduzido ? 1 : suavizar(0.3, 2.6, tempo)
     fenda.visible = abertura + final > 0.001

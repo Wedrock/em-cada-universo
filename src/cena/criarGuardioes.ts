@@ -13,13 +13,18 @@ export function criarGuardioes() {
   guardioes.forEach(({ corpo, efeito }) => grupo.add(corpo, efeito))
 
   function moverEfeito(efeito: Pecas, indice: number, tempo: number) {
-    const [bussola, coracoes, luas, constelacao] = [0, 1, 2, 3]
+    const [bussola, coracoes, luas, fotos, espelho, constelacao] = [0, 1, 2, 3, 4, 5]
     if (indice === bussola) {
       efeito.position.set(0, 0, -1.4)
       efeito.rotation.z = Math.sin(tempo * 1.2) * 0.3
     }
     if (indice === coracoes) efeito.rotation.y = -tempo * 0.45
     if (indice === luas) efeito.rotation.y = tempo * 0.5
+    if (indice === fotos) efeito.rotation.y = Math.sin(tempo * 0.4) * 0.5
+    if (indice === espelho) {
+      efeito.position.set(0, 0.95, -1.4)
+      efeito.rotation.y = Math.sin(tempo * 0.7) * 0.12
+    }
     if (indice === constelacao) {
       efeito.position.set(0, 0.2, -1.4)
       efeito.scale.setScalar(1 + 0.05 * Math.sin(tempo * 2.2))

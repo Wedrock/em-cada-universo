@@ -1,5 +1,7 @@
 import { Color, Vector3 } from 'three'
 import { VOLTA } from './matematica'
+import { criarReflexo } from './espelho'
+import { criarFotosAoRedor } from './memorias'
 import { Molde, misturar } from './molde'
 
 const TAMANHO = 0.04
@@ -84,6 +86,43 @@ function criarCoelho() {
     criarBola(molde, [0.17, 0.56, lado], [0.06, 0.25, 0.05], pelo, rosa)
     criarBola(molde, [0.18, -0.34, lado], [0.12, 0.05, 0.06], pelo)
     criarBola(molde, [-0.2, -0.34, lado * 1.6], [0.18, 0.06, 0.07], pelo)
+  }
+  return molde
+}
+
+// A capivara passeia pelo campo das memórias.
+function criarCapivara() {
+  const molde = new Molde(TAMANHO)
+  const pelo = new Color('#b9784a')
+  const escuro = new Color('#7a4a30')
+
+  criarOlho(molde, 0.36, 0.27, 0.16)
+  criarBola(molde, [-0.08, 0, 0], [0.42, 0.26, 0.23], pelo)
+  criarBola(molde, [0.36, 0.2, 0], [0.2, 0.16, 0.16], pelo)
+  criarBola(molde, [0.52, 0.14, 0], [0.11, 0.13, 0.13], pelo, escuro)
+  for (const lado of [-0.12, 0.12]) {
+    criarBola(molde, [0.22, 0.38, lado], [0.05, 0.05, 0.03], escuro)
+    criarBola(molde, [0.18, -0.29, lado], [0.06, 0.12, 0.06], escuro)
+    criarBola(molde, [-0.3, -0.29, lado], [0.06, 0.12, 0.06], escuro)
+  }
+  // Uma florzinha na cabeça, porque é dia especial.
+  criarBola(molde, [0.32, 0.41, 0], [0.09, 0.05, 0.09], new Color('#ff8fb8'), new Color('#ffd98a'))
+  return molde
+}
+
+// A borboleta pousa perto do espelho.
+function criarBorboleta() {
+  const molde = new Molde(TAMANHO)
+  const asa = new Color('#ff9a7a')
+  const borda = new Color('#7a4bd0')
+
+  criarBola(molde, [0, 0, 0.05], [0.05, 0.27, 0.05], OLHO, OLHO, 0)
+  for (const lado of [-1, 1]) {
+    criarBola(molde, [lado * 0.28, 0.17, 0], [0.26, 0.23, 0.04], borda, borda)
+    criarBola(molde, [lado * 0.27, 0.17, 0.05], [0.17, 0.15, 0.03], asa, asa, 0.25)
+    criarBola(molde, [lado * 0.2, -0.17, 0], [0.18, 0.17, 0.04], borda, borda)
+    criarBola(molde, [lado * 0.19, -0.16, 0.05], [0.1, 0.1, 0.03], asa, asa, 0.25)
+    criarBola(molde, [lado * 0.09, 0.35, 0.05], [0.03, 0.09, 0.03], OLHO, OLHO, 0)
   }
   return molde
 }
@@ -202,5 +241,7 @@ export const moldesDosGuardioes = [
   { criarCorpo: criarBaleia, criarEfeito: criarBussola },
   { criarCorpo: criarGarca, criarEfeito: criarCoracoes },
   { criarCorpo: criarCoelho, criarEfeito: criarLuasDoSonho },
+  { criarCorpo: criarCapivara, criarEfeito: criarFotosAoRedor },
+  { criarCorpo: criarBorboleta, criarEfeito: criarReflexo },
   { criarCorpo: criarCoruja, criarEfeito: criarConstelacao },
 ]
