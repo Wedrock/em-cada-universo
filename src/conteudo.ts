@@ -1,5 +1,5 @@
 // Troque aqui os textos do site. Com destinatario vazio, o nome não aparece.
-export const destinatario = ''
+export const destinatario = 'minha princesa'
 export const assinatura = ''
 
 export interface Universo {
