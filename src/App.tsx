@@ -9,7 +9,7 @@ export function App() {
       <main>
         {universos.map((universo, indice) => (
           <ParteDaHistoria
-            key={universo.nome}
+            key={universo.titulo}
             universo={universo}
             abertura={indice === 0}
             final={indice === universos.length - 1}

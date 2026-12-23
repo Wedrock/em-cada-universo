@@ -1,8 +1,8 @@
 # Em cada universo
 
-Um buquê de flores cósmicas em 3D, feito de pecinhas, que se monta enquanto a pessoa rola a tela e atravessa quatro universos: Brasa, Maré, Âmbar e Casa.
+Um buquê de flores cósmicas em 3D, feito de pecinhas, que se monta enquanto a pessoa rola a tela e atravessa quatro universos: mar, ilhas, lua e casa.
 
-Em cada universo mora um guardião original, com um efeito próprio: a raposa Cinza, a baleia Bruma, a garça Aurora e a coruja Vigília.
+Cada universo tem uma frase, um animal e um efeito próprio: bússola, corações, luas e constelação.
 
 Feito com React, TypeScript e Three.js.
 
@@ -17,7 +17,7 @@ npm run dev
 
 ## Personalizar
 
-- **Nome, frases e mensagem final:** `src/conteudo.ts`
+- **Nome e frases:** `src/conteudo.ts`
 - **Cores de cada universo:** `src/cena/paletas.ts`
 - **Formato das flores, do buquê e dos mundos:** `src/formas/`
 - **Animação e câmera:** `src/cena/`

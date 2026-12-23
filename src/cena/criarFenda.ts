@@ -19,15 +19,15 @@ const fragmentShader = /* glsl */ `
   }
 
   vec3 corDoUniverso(float valor) {
-    vec3 brasa = vec3(1.0, 0.12, 0.13);
+    vec3 lua = vec3(1.0, 0.2, 0.45);
     vec3 mare = vec3(0.05, 0.7, 0.7);
     vec3 ambar = vec3(1.0, 0.5, 0.08);
     vec3 casa = vec3(0.45, 0.25, 1.0);
     float fase = fract(valor) * 4.0;
-    if (fase < 1.0) return mix(brasa, mare, fase);
+    if (fase < 1.0) return mix(lua, mare, fase);
     if (fase < 2.0) return mix(mare, ambar, fase - 1.0);
     if (fase < 3.0) return mix(ambar, casa, fase - 2.0);
-    return mix(casa, brasa, fase - 3.0);
+    return mix(casa, lua, fase - 3.0);
   }
 
   void main() {

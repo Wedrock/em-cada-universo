@@ -17,13 +17,8 @@ export function ParteDaHistoria({ universo, abertura, final }: ParteDaHistoriaPr
     <section className={abertura || final ? 'parte destaque' : 'parte'}>
       <div className="texto">
         {destinatario && (abertura || final) && <p className="nome">Para {destinatario}</p>}
-        <Titulo>{universo.nome}</Titulo>
-        {universo.quemFala && (
-          <p className="nome" style={{ color: universo.corDaFala }}>
-            {universo.quemFala}
-          </p>
-        )}
-        <p>{universo.frase}</p>
+        <Titulo>{universo.titulo}</Titulo>
+        {universo.apoio && <p>{universo.apoio}</p>}
         {final && assinatura && <p className="nome">{assinatura}</p>}
         {final && <button onClick={handleVoltar}>Atravessar de novo</button>}
       </div>

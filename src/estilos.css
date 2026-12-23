@@ -53,7 +53,7 @@ main {
   align-items: flex-start;
   justify-content: center;
   height: 100vh;
-  width: min(46vw, 600px);
+  width: min(34vw, 520px);
   margin-left: var(--margem);
 }
 

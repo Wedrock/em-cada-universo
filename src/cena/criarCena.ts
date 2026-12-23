@@ -9,11 +9,11 @@ import {
   type ShaderMaterial,
 } from 'three'
 import { criarAmbar } from '../formas/ambar'
-import { criarBrasa } from '../formas/brasa'
 import { criarCaules, criarLaco, criarPapel } from '../formas/buque'
 import { criarCasa } from '../formas/casa'
 import { criarFlores } from '../formas/flor'
 import { criarPoeira } from '../formas/luzes'
+import { criarLua } from '../formas/lua'
 import { criarMare } from '../formas/mare'
 import { limitar, suavizar } from '../formas/matematica'
 import { criarCasal } from './criarCasal'
@@ -53,7 +53,7 @@ export function criarCena(canvas: HTMLCanvasElement, lerProgresso: () => number)
     criarPecas(criarFlores(TAMANHO_DO_BUQUE)),
     criarPecas(criarLaco(TAMANHO_DO_BUQUE), { direcao: new Vector3(0.5, 0.2, 1) }),
   ]
-  const mundos = [criarBrasa, criarMare, criarAmbar, criarCasa].map((criarMundo) =>
+  const mundos = [criarMare, criarAmbar, criarLua, criarCasa].map((criarMundo) =>
     criarPecas(criarMundo(TAMANHO_DO_MUNDO), { espalhar: 14, nevoa: 0.1 }),
   )
   const todasAsPecas: Pecas[] = [...partesDoBuque, ...mundos, ...guardioes.pecas, poeira]
