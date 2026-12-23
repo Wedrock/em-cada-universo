@@ -12,7 +12,7 @@ export const universos: Universo[] = [
   { titulo: 'Você é a minha direção.' },
   { titulo: 'Te amo mil milhões.' },
   { titulo: 'Em um mundo de sonhos, o meu Tsukuyomi seria sobre você.' },
-  { titulo: 'Para chamar o meu patrono, bastaria uma lembrança com você.' },
+  { titulo: 'Você estaria entre as lembranças mais preciosas que dariam forma ao meu patrono.' },
   { titulo: 'Toda vez que eu olhasse no espelho de Ojesed, eu veria nós dois.' },
   { titulo: 'Te amo em cada universo.' },
   { titulo: 'Este buquê é seu.', apoio: 'Arraste para girar.' },
