@@ -86,7 +86,7 @@ export function criarCena(canvas: HTMLCanvasElement, lerProgresso: () => number)
 
     // No celular o buquê sobe; na tela larga ele abre espaço para o texto.
     const deslocamentoX = emPe ? 0 : -largura * 0.17
-    const deslocamentoY = emPe ? altura * 0.13 : 0
+    const deslocamentoY = emPe ? altura * 0.1 : 0
     camera.aspect = largura / altura
     camera.setViewOffset(largura, altura, deslocamentoX, deslocamentoY, largura, altura)
     distanciaDaCamera = emPe ? Math.max(9.6, 4.9 / camera.aspect) : 8.4
