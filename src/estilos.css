@@ -1,0 +1,229 @@
+:root {
+  color-scheme: dark;
+  --noite: #07060d;
+  --claro: #fff4e6;
+  --ouro: #ffcf7a;
+  --margem: max(20px, 6vw);
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+body {
+  margin: 0;
+  background: var(--noite);
+  color: var(--claro);
+  font-family: 'Handjet Variable', 'Courier New', monospace;
+  overflow-x: clip;
+  touch-action: pan-y;
+}
+
+canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Escurece só a área do texto para a leitura não brigar com a cena. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(7 6 13 / 0.78), transparent 58%);
+  pointer-events: none;
+}
+
+main,
+.painel {
+  position: relative;
+  z-index: 1;
+}
+
+.parte {
+  height: 170vh;
+}
+
+.texto {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  height: 100vh;
+  width: min(46vw, 600px);
+  margin-left: var(--margem);
+  padding-bottom: 34vh;
+}
+
+h1,
+h2,
+.texto p {
+  margin: 0;
+  text-wrap: balance;
+  text-shadow: 0 2px 18px rgb(7 6 13 / 0.7);
+}
+
+h1,
+h2 {
+  font-size: clamp(44px, 5.6vw, 88px);
+  font-weight: 600;
+  line-height: 0.92;
+}
+
+.texto p {
+  margin-top: 16px;
+  max-width: 26ch;
+  font-size: clamp(23px, 2.1vw, 32px);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.texto .nome {
+  color: var(--ouro);
+}
+
+button {
+  min-height: 48px;
+  margin-top: 24px;
+  padding: 0 22px;
+  border: 0;
+  background: var(--ouro);
+  color: #2a1330;
+  font: 600 22px 'Handjet Variable', monospace;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--claro);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--claro);
+  outline-offset: 4px;
+}
+
+.painel {
+  position: fixed;
+  left: var(--margem);
+  bottom: 4vh;
+  width: min(42vw, 560px);
+  font: 13px/1.6 'Martian Mono Variable', monospace;
+  pointer-events: none;
+}
+
+.painel p {
+  margin: 0 0 8px;
+  color: var(--claro);
+}
+
+.painel pre {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 25vh;
+  margin: 0;
+  overflow: hidden;
+  font: inherit;
+  font-size: 12px;
+  mask-image: linear-gradient(transparent, #000 40%);
+}
+
+.painel code {
+  display: grid;
+  grid-template-columns: 3.4em minmax(0, 1fr);
+  font: inherit;
+  color: #d8d0e4;
+}
+
+.painel code span {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.painel code:last-child span::after {
+  content: '';
+  display: inline-block;
+  width: 0.55em;
+  height: 1.1em;
+  background: var(--claro);
+  vertical-align: text-bottom;
+}
+
+.painel i {
+  color: #8d84a3;
+  font-style: normal;
+}
+
+.painel b {
+  font-weight: 400;
+}
+
+.palavra {
+  color: #ff8f9c;
+}
+
+.numero {
+  color: var(--ouro);
+}
+
+.texto-do-codigo {
+  color: #7fe6cf;
+}
+
+.comentario {
+  color: #a79dc0;
+}
+
+.aviso {
+  position: fixed;
+  z-index: 2;
+  top: 0;
+  left: var(--margem);
+  font-size: 20px;
+}
+
+@media (max-aspect-ratio: 9/10) {
+  body::after {
+    background: linear-gradient(0deg, rgb(7 6 13 / 0.94) 22%, transparent 52%);
+  }
+
+  .texto {
+    justify-content: flex-end;
+    width: auto;
+    margin-right: var(--margem);
+    padding-bottom: 20vh;
+  }
+
+  h1,
+  h2 {
+    font-size: clamp(38px, 11vw, 68px);
+  }
+
+  .texto p {
+    margin-top: 8px;
+    max-width: 32ch;
+  }
+
+  button {
+    margin-top: 14px;
+  }
+
+  .painel {
+    right: var(--margem);
+    bottom: 2vh;
+    width: auto;
+  }
+
+  .painel p {
+    margin-bottom: 2px;
+  }
+
+  .painel pre {
+    height: 11vh;
+    font-size: 11px;
+  }
+}
